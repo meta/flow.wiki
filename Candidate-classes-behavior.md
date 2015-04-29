@@ -1,0 +1,144 @@
+Interfaces
+==========
+
+JavaScript reserves `implements` as a keyword, so something like `$implements` should be used to avoid name collisions in the distant future.
+An interface should imply how its implementors can be used, not the structure underlying the implementors.
+An ES6 class or a function may implement an interface, but a plain old object cannot--use Flow's `type`s instead.
+
+The following syntax mirrors ES6 classes, but the semantics differ:
+
+```js
+interface I {
+  field: string;
+  static field: string;
+  method(): string;
+  static method(): string;
+}
+```
+
+The entry `method(): string` is sugar for `method: void => string`, and the entry `static method(): string` is sugar for `static method: void => string`.
+
+Consider a couple of implementors:
+
+```js
+class A $implements I {
+  constructor(s: string) {
+    this.field = s;
+  }
+  method() { return this.field; }
+  static method() { return "method on A"; }
+}
+A.field = "field on A";
+
+function B(s: string) $implements I {
+  this.field = s;
+}
+B.field = "field on B";
+B.prototype.method = function () { return this.field; };
+B.method = function () { return "method on B"; };
+```
+
+The `$implements I` implies that the following exist `A.field`, `B.field`, `A.method`, and `B.method`.
+Additionally, given `var a = new A("a")` and `var b = new B("b")`, then `a.field`, `b.field`, `a.method`, and `b.method` exist.
+Whether the references are resolved locally or somewhere up the prototype chain is irrelevant.
+For instance, the following works fine:
+
+```js
+class C extends A $implements I {
+  constructor() {
+    super("");
+    this.method = function () { return "override"; };
+  }
+}
+```
+
+The `interface` syntax parallels that of ES6 classes, but has different semantics.
+This seems confusing, but ES6's objects admit
+
+```js
+var d = {
+  field: "field on d",
+  method() { return "method on d"; }
+};
+```
+
+The `interface` syntax is therefore more in line with ES6 generally, not just ES6 classes.
+
+Legacy Class Interoperability
+=============================
+
+Under ES5, classes are simply functions upon which `new` operates.
+Construction of an instance with the `new` operator should instruct Flow that the operand to `new` is a class.
+Extending from a function should instruct Flow that the function is a class.
+
+Extending a Function
+--------------------
+
+I see nothing in the ES6 specification that excludes extending from a function, e.g.
+
+```js
+function Base(x: number) {
+  this.x = x;
+}
+Base.prototype.squared = function(): number {
+  return this.x * this.x;
+}
+
+class Derived extends Base {
+  constructor(x: number) {
+    super(x);
+  }
+  cubed(): number {
+    return this.squared() * this.x;
+  }
+}
+```
+
+This construction should be supported.
+
+Given class `Base`, `var b = Base()` is an error.
+Unfortunately, many JSers have decided that classes should admit construction without a `new` operator, e.g.
+
+```js
+function Bummer() {
+  if (typeof this !== 'object') { return new Bummer(arguments); }
+  // ...
+}
+```
+
+The "exists `class K extends Bummer` or "exists `new Bummer()`" iff not exists `var b = Bummer()`" constraint could be relaxed later under community pressure to detect the `Bummer` constructor as a class declaration idiom.
+Personally, I would lobby against admitting `new`less class instantiation, but it will show up in the issue tracker.
+
+Extending Without ES6
+---------------------
+
+Most inheritance schemes under ES5 propagate prototype properties, but do not bother with statics.
+This contradicts the behavior of ES6.
+Implement interfaces under ES5.
+Flow should take care verifying signatures up the prototype chain.
+For instance,
+
+```js
+var utils = require("utils");
+
+interface AI {
+  method(): string;
+  static method(): string;
+}
+
+function A() $implements AI {
+  method() { return "a"; }
+  anotherMethod() { return 5; }
+  static method() { return "A"; }
+  static anotherMethod() { return 6; }
+}
+
+function B() $implements AI {
+  static method() { return "A"; }
+}
+utils.inherits(B, A);
+// OK (`method` and `static method` have been provided)
+
+function C() $implements AI {}
+utils.inherits(C, A);
+// NG (`utils.inherits` doesn't provide `static method`)
