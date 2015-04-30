@@ -89,7 +89,7 @@ A.create = function (s) { return new A(s); }
 The Flow signature `function k(a: A): A` implies that `k` maps an instance of `A` to an instance of `A`.
 The instance of `A` includes the non-static fields of interface `I<string>`, `{ f: string }`,
 and the instance of `B` includes the non-static fields of interface `I<number>`, `{ f: number }`.
-Both instances also carry a `constructor` property that references `A` and `B`.
+Each instances also carries a `constructor` property that references `A`.
 This is the typical case.
 
 What if I want to provide a class to a function instead of an instance?
