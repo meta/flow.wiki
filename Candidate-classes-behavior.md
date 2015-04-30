@@ -69,6 +69,42 @@ var d = {
 
 The `interface` syntax is therefore more in line with ES6 generally, not just ES6 classes.
 
+The `typeof` Operator
+=====================
+
+Given a class
+
+```js
+interface I<T> {
+  f: T;
+  static create(t: T): I<T>;
+}
+
+function A(f: string) $implements I<string> {
+  this.f = f;
+}
+A.create = function (s) { return new A(s); }
+```
+
+the Flow signature `function k(a: A): A` implies that `k` maps an instance of `A` to an instance of `A`.
+The instance of `A` includes the non-static fields of interface `I<string>`, `{ f: string }`,
+and the instance of `B` includes the non-static fields of interface `I<number>`, `{ f: number }`.
+Both instances also carry a `constructor` property that references `A` and `B`.
+This is the typical case.
+
+What if I want to provide a class to a function instead of an instance?
+The `typeof` operator references types literally instead of prescribing an instance.
+Consider the parameter `K`:
+
+```js
+k<T>(K: typeof I<T>, p: T): I<T> {
+  return K.create(p);
+}
+```
+
+The parameter `K` has all of the static properties of `I<T>` (`create`).
+Further, an instantiation of `K` has all of the non-static properties of `I<T>` (`f`).
+
 Legacy Class Interoperability
 =============================
 
