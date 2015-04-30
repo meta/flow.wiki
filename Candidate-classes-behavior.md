@@ -1,3 +1,5 @@
+**This is not an official document.**
+
 This is an attempt to spec out how classes should behave under Flow.
 In particular, I'm interested in implementing ES6 classes and introducing idioms for class use under ES5.
 
