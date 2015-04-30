@@ -72,7 +72,7 @@ The `interface` syntax is therefore more in line with ES6 generally, not just ES
 The `typeof` Operator
 =====================
 
-Given a class
+Given an interface and a class:
 
 ```js
 interface I<T> {
@@ -86,7 +86,7 @@ function A(f: string) $implements I<string> {
 A.create = function (s) { return new A(s); }
 ```
 
-the Flow signature `function k(a: A): A` implies that `k` maps an instance of `A` to an instance of `A`.
+The Flow signature `function k(a: A): A` implies that `k` maps an instance of `A` to an instance of `A`.
 The instance of `A` includes the non-static fields of interface `I<string>`, `{ f: string }`,
 and the instance of `B` includes the non-static fields of interface `I<number>`, `{ f: number }`.
 Both instances also carry a `constructor` property that references `A` and `B`.
