@@ -58,7 +58,7 @@ class C extends A $implements I {
 ```
 
 The `interface` syntax parallels that of ES6 classes, but has different semantics.
-This seems confusing, but ES6's objects admit
+That may seem confusing, but ES6's objects admit
 
 ```js
 var d = {
@@ -103,6 +103,10 @@ k<T>(K: typeof I<T>, p: T): I<T> {
 
 The parameter `K` has all of the static properties of `I<T>` (`create`).
 Further, an instantiation of `K` has all of the non-static properties of `I<T>` (`f`).
+
+An interface with purely static or with purely non-static members overlaps with `type`s.
+Given `interface I { static a: number }`, `interface J { a: number }`, and `type T = { a: number }`, the following parameter type is redundant:
+`function f(k: typeof I | J | T): void ...`.
 
 Legacy Class Interoperability
 =============================
