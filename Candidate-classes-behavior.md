@@ -6,14 +6,14 @@ In particular, I'm interested in implementing ES6 classes and introducing idioms
 Interfaces
 ==========
 
-JavaScript reserves `implements` as a keyword, so something like `$implements` should be used to avoid name collisions in the distant future.
+JavaScript reserves `interface` and `implements` as a keywords, so something like `$interface` and `$implements` should be used to avoid name collisions in the distant future.
 An interface should imply how its implementors can be used, not the structure underlying the implementors.
 An ES6 class or a function may implement an interface, but a plain old object cannot--use Flow's `type`s instead.
 
 The following syntax mirrors ES6 classes, but the semantics differ:
 
 ```js
-interface I {
+$interface I {
   field: string;
   static field: string;
   method(): string;
@@ -57,7 +57,7 @@ class C extends A $implements I {
 }
 ```
 
-The `interface` syntax parallels that of ES6 classes, but has different semantics.
+The `$interface` syntax parallels that of ES6 classes, but has different semantics.
 That may seem confusing, but ES6's objects admit
 
 ```js
@@ -67,7 +67,7 @@ var d = {
 };
 ```
 
-The `interface` syntax is therefore more in line with ES6 generally, not just ES6 classes.
+The `$interface` syntax is therefore more in line with ES6 generally, not just ES6 classes.
 
 The `typeof` Operator
 =====================
@@ -75,7 +75,7 @@ The `typeof` Operator
 Given an interface and a class:
 
 ```js
-interface I<T> {
+$interface I<T> {
   f: T;
   static create(t: T): I<T>;
 }
@@ -105,7 +105,7 @@ The parameter `K` has all of the static properties of `I<T>` (`create`).
 Further, an instantiation of `K` has all of the non-static properties of `I<T>` (`f`).
 
 An interface with purely static or with purely non-static members overlaps with `type`s.
-Given `interface I { static a: number }`, `interface J { a: number }`, and `type T = { a: number }`, the parameter type to the following function is redundant: `function f(k: J | T): void ...`.
+Given `$interface I { static a: number }`, `$interface J { a: number }`, and `type T = { a: number }`, the parameter type to the following function is redundant: `function f(k: J | T): void ...`.
 The expression `typeof I` is excluded from the union because `x = new X()` for some `X $implements I` implies that `x` has an empty object shape, whereas `new k()` is a type error.
 
 Legacy Class Interoperability
@@ -165,7 +165,7 @@ For instance,
 ```js
 var utils = require("utils");
 
-interface AI {
+$interface AI {
   method(): string;
   static method(): string;
 }
