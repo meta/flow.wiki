@@ -105,8 +105,8 @@ The parameter `K` has all of the static properties of `I<T>` (`create`).
 Further, an instantiation of `K` has all of the non-static properties of `I<T>` (`f`).
 
 An interface with purely static or with purely non-static members overlaps with `type`s.
-Given `interface I { static a: number }`, `interface J { a: number }`, and `type T = { a: number }`, the following parameter type is redundant:
-`function f(k: typeof I | J | T): void ...`.
+Given `interface I { static a: number }`, `interface J { a: number }`, and `type T = { a: number }`, the parameter type to the following function is redundant: `function f(k: J | T): void ...`.
+The expression `typeof I` is excluded from the union because `x = new X()` for some `X $implements I` implies that `x` has an empty object shape, whereas `new k()` is a type error.
 
 Legacy Class Interoperability
 =============================
