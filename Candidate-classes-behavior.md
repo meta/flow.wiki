@@ -88,7 +88,7 @@ Extending Without ES6
 
 Most inheritance schemes under ES5 propagate prototype properties, but do not bother with statics.
 This contradicts the behavior of ES6.
-Implement interfaces under ES5.
+Implement interfaces under ES5 to obtain ES6-like inheritance.
 Flow should take care of verifying signatures up the prototype chain.
 For instance,
 
