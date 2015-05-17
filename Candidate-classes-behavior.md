@@ -41,9 +41,9 @@ Legacy Class Interoperability
 =============================
 
 Under ES5, classes are simply functions upon which `new` operates.
-Construction of an instance with the `new` operator instructs Flow that the operand to `new` is a class.
-Creating a class by extending from a function instructs Flow that the function is a class.
-Appending `$implements I` to a function definition for some interface `I` instructs Flow that the function is a class.
+* Construction of an instance with the `new` operator instructs Flow that the operand to `new` is a class.
+* Creating a class by extending from a function instructs Flow that the function is a class.
+* Appending `$implements I` to a function definition for some interface `I` instructs Flow that the function is a class.
 
 Extending a Function
 --------------------
