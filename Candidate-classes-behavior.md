@@ -8,7 +8,7 @@ Interfaces
 
 Analogous to Flow's `type T = {...}` syntax, I like `type U = class {...}` for interfaces.
 The body syntax parallels that of Flow's objects, but any entry can be prefixed with a `static`.
-JavaScript reserves `implements` as a keyword, so `$implements` should be used by interface implementors to avoid name collisions in the distant future.
+JavaScript reserves `implements` as a keyword, so `$implements` should be used by *explicit* interface implementors to avoid name collisions in the distant future.
 
 Consider the following interface:
 
