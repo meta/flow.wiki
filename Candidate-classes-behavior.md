@@ -29,7 +29,7 @@ Such `A`s may be required with a `typeof I` annotation.
 The interface carries no implication of how instance fields and methods are stored.
 For instance, the non-static `method` above could be at `A.prototype.method`, but it isn't necessarily.
 Taking `var a = new A()`, the non-statics become available and the statics remain available:
-* `a.field of type `string`,
+* `a.field` of type `string`,
 * `a.method` of type `void => string`,
 * `a.constructor.field` of type `string`, and
 * `a.constructor.method` of type `void => string`.
