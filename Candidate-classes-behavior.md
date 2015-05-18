@@ -35,7 +35,8 @@ Taking `var a = new A()`, the non-statics become available and the statics remai
 * `a.constructor.method` of type `void => string`.
 Such `a`s may be required with an `I` annotation.
 
-Analogous to ES6 classes, the class types can be extended, e.g. `type J = class extends I {...}`.
+Type intersection provides interface extension semantics: `type J = I & class {...}`.
+The ES6 analogous `type J = class extends I {...}` can be implemented as sugar someday.
 
 Legacy Class Interoperability
 =============================
