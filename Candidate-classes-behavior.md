@@ -115,7 +115,7 @@ I'm less certain that instances of `B`, say `b`, should be excluded from signatu
 
 Then how about 
 
-```
+```js
 function C() $implements AI {}
 utils.inherits(C, A);
 C.method = function () { return "C"; }
