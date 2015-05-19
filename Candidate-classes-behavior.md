@@ -81,7 +81,7 @@ function Bummer() {
 }
 ```
 
-The "exists `class K extends Bummer` or "exists `new Bummer()`" iff not exists `var b = Bummer()`" constraint could be relaxed later under community pressure to detect the `Bummer` constructor as a class declaration idiom.
+The "exists `class K extends Bummer` or exists `new Bummer()` iff not exists `var b = Bummer()`" constraint could be relaxed later under community pressure to detect the `Bummer` constructor as a class declaration idiom.
 Personally, I would lobby against admitting `new`less class instantiation, but it will show up in the issue tracker.
 
 Extending Without ES6
