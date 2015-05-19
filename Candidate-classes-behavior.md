@@ -89,9 +89,7 @@ Extending Without ES6
 
 Most inheritance schemes under ES5 propagate prototype properties, but do not bother with statics.
 This contradicts the behavior of ES6.
-Implement interfaces under ES5 to obtain ES6-like inheritance.
-Flow should take care of verifying signatures up the prototype chain.
-For instance,
+Consider
 
 ```js
 var utils = require("utils");
@@ -110,14 +108,33 @@ function A() $implements AI {
 
 function B() $implements AI {}
 utils.inherits(B, A);
-// NG (`utils.inherits` doesn't provide `static method`)
+```
 
+The `B` class should be excluded from signature `(typeof A => string)`.
+I'm less certain that instances of `B`, say `b`, should be excluded from signature `(A => string)` (`b.constructor.method` is missing), but I'm fine excluding it on the first pass.
+
+Then how about 
+
+```
 function C() $implements AI {}
 utils.inherits(C, A);
 C.method = function () { return "C"; }
-// OK (`method` and `static method` have been provided)
 
 function D() $implements AI {}
 utils.inherits(D, A);
 D.method = A.method;
-// OK (`method` and `static method` have been provided)
+```
+
+Should Flow exclude `C` or `D` themselves from signature `(typeof A => string)`?
+The `C` and `D` classes do not implement the statics chaining of ES6.
+Particularly, I can't use `super` within `C.method` and `D.method`.
+Further, `C.super.method` and `D.super.method` are not available.
+This excludes `C` and `D` from `(typeof A => string)`.
+
+Should Flow exclude an instance of `C` or `D`, say `c` and `d`, from signature `(A => string)`?
+Again, the statics chaining has broken, and I can't call `c.constructor.super.method()` nor `d.constructor.super.method()`.
+This breaks my heart, but on the first pass `C` and `D` are excluded from `(A => string)`.
+
+While the `C` and `D` exclusions look extreme (and I expect that they will break stuff, especially Node-streams related stuff), the `AI` interface provides the correct way to incorporate the `utils.inherits` brand of polymorphism.
+Rather than `(A => string)` and `(typeof A => string)`, use `(AI => string)` and `(typeof AI => string)`.
+The `utils.inherits` word choice is unfortunate.
