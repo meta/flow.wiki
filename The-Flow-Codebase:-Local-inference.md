@@ -2,7 +2,7 @@ Local inference runs right after parsing. In this phase, Flow typechecks each fi
 
 The local inference phase is basically just two AST visitors. The first AST visitor walks the AST and notes which variables are in scope. The second AST visitor walks the AST again and emits all the constraints (aka flows).
 
-The code for the local inference phase lives in `/src/typing`, and is split across a few files.
+The code for the local inference phase lives in [`/src/typing`](https://github.com/facebook/flow/tree/master/src/typing), and is split across a few files.
 
 * [`/src/typing/statement.ml`](https://github.com/facebook/flow/blob/master/src/typing/statement.ml) is the point of entry. Modules are basically a list of statements and declarations, and the visitors are defined in this file.
 * [`/src/typing/type_annotation.ml`](https://github.com/facebook/flow/blob/master/src/typing/type_annotation.ml) visits the parts of the AST that represent things like Flow type annotations
