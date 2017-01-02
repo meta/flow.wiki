@@ -3,3 +3,5 @@
 * [Guide to the Flow codebase](https://github.com/facebook/flow/wiki/The-Flow-Codebase:-Introduction)
   * [The root directory](https://github.com/facebook/flow/wiki/The-Flow-Codebase:-Root-directory)
   * [Commands](https://github.com/facebook/flow/wiki/The-Flow-Codebase:-Commands)
+  * [Typechecking phases](https://github.com/facebook/flow/wiki/The-Flow-Codebase:-Typechecking-Phases)
+  * [Parsing](https://github.com/facebook/flow/wiki/The-Flow-Codebase:Parsing)
