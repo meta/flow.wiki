@@ -5,3 +5,4 @@
   * [Commands](https://github.com/facebook/flow/wiki/The-Flow-Codebase:-Commands)
   * [Typechecking phases](https://github.com/facebook/flow/wiki/The-Flow-Codebase:-Typechecking-Phases)
     * [Parsing](https://github.com/facebook/flow/wiki/The-Flow-Codebase:-Parsing)
+    * [Parsing](https://github.com/facebook/flow/wiki/The-Flow-Codebase:-Local-inference)
