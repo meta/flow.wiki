@@ -6,3 +6,4 @@
   * [Typechecking phases](https://github.com/facebook/flow/wiki/The-Flow-Codebase:-Typechecking-Phases)
     * [Parsing](https://github.com/facebook/flow/wiki/The-Flow-Codebase:-Parsing)
     * [Local inference](https://github.com/facebook/flow/wiki/The-Flow-Codebase:-Local-inference)
+    * [Merge](https://github.com/facebook/flow/wiki/The-Flow-Codebase:-Merge)
