@@ -7,7 +7,7 @@ At the time of writing, the root directory of https://github.com/facebook/flow l
 * `/lib` - every file in this directory is part of the built-in flow libraries. They're compiled into the Flow binary itself.
 
 ## Tests
-* `/tests` - these ore our old-school tests. They're run with the `/runtests.sh` script
+* `/tests` - these are our old-school tests. They're run with the `/runtests.sh` script
 * `/newtests` - these are our new tests. They're run with `/tool test`
 
 ## Tool
