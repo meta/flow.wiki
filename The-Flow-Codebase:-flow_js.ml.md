@@ -27,3 +27,21 @@ StrT (Literal 'hello') ~> AssertArithmeticOperandT
 ```
 
 So when `NumT ~> AssertArithmeticOperandT`, `NumT` is `l` (short for lower) and `AssertArithmeticOperandT` is `u` (short for upper). Since `NumT` is numeric, nothing happens. But when there is a non-number lower, like `StrT`, an error will be output.
+
+# Definition types and use types
+
+All flows represent a definition type (def type) flowing into a use type. For example, a function call is represented as the flow `FunT ~> CallT`.
+
+All types are defined in the file [`src/typing/type.ml`](https://github.com/facebook/flow/blob/master/src/typing/type.ml).
+
+## Definition types
+
+Definition types are usually what people talk about when they talk about the type systems. Data flow analysis tracks data as it flows through your program. Definition types are the types for that data. There's `StrT` to represent strings, `NumT` to represent numbers, `ObjT` to represent objects, `FunT` to represent functions, etc.
+
+## Use types
+
+Use types are less intuitive. They represent the various ways you use data in your program. You can call a function, which is represented by `CallT`. You can write `x+y` (addition or string concatenation), which is represented by `AdderT`. You can access a property in an object, which is represented by `GetPropT`
+
+## Using definition types as use types
+
+Sometimes you have code like `(123: number)`. This would generate the flow `NumT ~> UseT (NumT)`, which asserts that the expression `123` has the type `number`. `NumT` is a definition type normally, but if you wrap it with `UseT` you can turn it into a `UseT`
