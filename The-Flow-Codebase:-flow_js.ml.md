@@ -1,0 +1,29 @@
+The heart of Flow is [`/src/typing/flow_js.ml`](https://github.com/facebook/flow/blob/master/src/typing/flow_js.ml). This is the file in which constraints (aka flows) are processed.
+
+# Flows
+
+Let's say Flow's [local inference phase](https://github.com/facebook/flow/wiki/The-Flow-Codebase:-Local-inference) visits the AST and sees the code `1 * 'hello'`. The type inference algorithm knows that multiplication always results in a number, so it says the result has the type `NumT` (Flow's internal type for numbers). However, it also emits two constraints
+
+1. That the left operand is a number. Since Flow knows that `1` is a number, we write this as 
+
+  ```
+NumT (Literal 1) ~> AssertArithmeticOperandT
+```
+
+2. That the right operand is a number. Since Flow knows that `'hello'` is a string, we write this as
+
+  ```
+StrT (Literal 'hello') ~> AssertArithmeticOperandT
+```
+
+[`/src/typing/flow_js.ml`](https://github.com/facebook/flow/blob/master/src/typing/flow_js.ml) has a function called `flow`. It consists of a very long pattern match (if you're new to OCaml, that's just a very fancy switch case), which says what happens when TypeA flows to TypeB (`TypeA ~> TypeB`). For the above example, it has some code that looks like
+
+```
+    match (l, u) with
+    ...
+    | _, AssertArithmeticOperandT _ when numeric l -> ()
+    | _, AssertArithmeticOperandT _ ->
+      add_output cx ~trace (FlowError.EArithmeticOperand (reason_of_t l))
+```
+
+So when `NumT ~> AssertArithmeticOperandT`, `NumT` is `l` (short for lower) and `AssertArithmeticOperandT` is `u` (short for upper). Since `NumT` is numeric, nothing happens. But when there is a non-number lower, like `StrT`, an error will be output.
