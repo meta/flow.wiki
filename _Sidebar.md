@@ -7,3 +7,4 @@
     * [Parsing](https://github.com/facebook/flow/wiki/The-Flow-Codebase:-Parsing)
     * [Local inference](https://github.com/facebook/flow/wiki/The-Flow-Codebase:-Local-inference)
     * [Merge](https://github.com/facebook/flow/wiki/The-Flow-Codebase:-Merge)
+  * [flow_js.ml](https://github.com/facebook/flow/wiki/The-Flow-Codebase:-flow_js.ml)
