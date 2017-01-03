@@ -4,7 +4,7 @@ At the time of writing, the root directory of https://github.com/facebook/flow l
 
 * `/src` - this is where all the code for Flow lives.
 * `/hack` - this is all the code that we share with Hack. It is vendored in from https://github.com/facebook/hhvm/tree/master/hphp/hack
-* `/lib` - every file in this directory is part of the built-in flow libraries. They're compiled into the Flow binary itself.
+* `/lib` - every file in this directory is a libdef that is part of the built-in flow libdefs. They're compiled into the Flow binary itself.
 
 ## Tests
 * `/tests` - these are our old-school tests. They're run with the `/runtests.sh` script
