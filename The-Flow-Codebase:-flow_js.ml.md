@@ -1,6 +1,6 @@
 The heart of Flow is [`/src/typing/flow_js.ml`](https://github.com/facebook/flow/blob/master/src/typing/flow_js.ml). This is the file in which constraints (aka flows) are processed.
 
-# Flows
+# Intro to Flows
 
 Let's say Flow's [local inference phase](https://github.com/facebook/flow/wiki/The-Flow-Codebase:-Local-inference) visits the AST and sees the code `1 * 'hello'`. The type inference algorithm knows that multiplication always results in a number, so it says the result has the type `NumT` (Flow's internal type for numbers). However, it also emits two constraints
 
