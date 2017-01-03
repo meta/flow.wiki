@@ -18,7 +18,7 @@ We're sticking a bunch of our scripts into a single CLI, cleverly named "tool". 
 
 ## Misc
 
-* `/js` - code need to compile Flow to JavaScript, for things like flowtype.org/try
+* `/js` - code needed to compile Flow's OCaml code into JavaScript, for things like flowtype.org/try
 * `/resources` - mainly scripts for CI
 * `/scripts` - umm...scripts?
 * `/website` - The source for flowtype.org
