@@ -1,4 +1,4 @@
-After the local inference phase, each module has been typechecked, but it's imports and exports are still unchecked. The merge phase is when we connect each module's exports to the modules that import them. Many of the constraints (aka flows) that the local inference phase set up were waiting for more information before firing. For example, consider the code
+After the local inference phase, each module has been typechecked, but its imports and exports are still unchecked. The merge phase is when we connect each module's exports to the modules that import them. Many of the constraints (aka flows) that the local inference phase set up were waiting for more information before firing. For example, consider the code
 
     import foo from './foo';
     export var myNum = foo * 1;
