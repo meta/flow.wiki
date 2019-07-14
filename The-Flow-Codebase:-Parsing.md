@@ -14,7 +14,7 @@ The parser is written in OCaml, but can be compiled to JavaScript using js_of_oc
 
 The Flow parser needs to work on half written files (for example, `flow autocomplete` is rarely given well-formed JavaScript), so it always tries to recover from errors (though it will still report the errors).
 
-The parser produces an AST that matches the one declared in [`/src/parser/spider_monkey_ast.ml`](https://github.com/facebook/flow/blob/master/src/parser/spider_monkey_ast.ml) (this really needs to be renamed 😛). We then have [`/src/parser/estree_translator.ml`](https://github.com/facebook/flow/blob/master/src/parser/estree_translator.ml) which translates it to match the estree spec (still working on 100% compatiblity). Flow's OCaml code just uses the OCaml AST, so this translation is more for external consumption of the AST.
+The parser produces an AST that matches the one declared in [`/src/parser/flow_ast.ml`](https://github.com/facebook/flow/blob/master/src/parser/flow_ast.ml). We then have [`/src/parser/estree_translator.ml`](https://github.com/facebook/flow/blob/master/src/parser/estree_translator.ml) which translates it to match the estree spec (still working on 100% compatiblity). Flow's OCaml code just uses the OCaml AST, so this translation is more for external consumption of the AST.
 
 The lexer is generated with `ocamllex`. The source lives in `/src/parser/lexer_flow.mll`.
 
