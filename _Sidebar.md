@@ -2,8 +2,4 @@
 * [3rd party tools](https://github.com/facebook/flow/wiki/3rd-party-tools)
 * [Guide to the Flow codebase](https://github.com/facebook/flow/wiki/The-Flow-Codebase:-Introduction)
   * [The root directory](https://github.com/facebook/flow/wiki/The-Flow-Codebase:-Root-directory)
-  * [Typechecking phases](https://github.com/facebook/flow/wiki/The-Flow-Codebase:-Typechecking-phases)
-    * [Parsing](https://github.com/facebook/flow/wiki/The-Flow-Codebase:-Parsing)
-    * [Local inference](https://github.com/facebook/flow/wiki/The-Flow-Codebase:-Local-inference)
-    * [Merge](https://github.com/facebook/flow/wiki/The-Flow-Codebase:-Merge)
   * [flow_js.ml](https://github.com/facebook/flow/wiki/The-Flow-Codebase:-flow_js.ml)
