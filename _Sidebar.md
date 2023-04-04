@@ -1,5 +1,2 @@
 * [Home](https://github.com/facebook/flow/wiki)
 * [3rd party tools](https://github.com/facebook/flow/wiki/3rd-party-tools)
-* [Guide to the Flow codebase](https://github.com/facebook/flow/wiki/The-Flow-Codebase:-Introduction)
-  * [The root directory](https://github.com/facebook/flow/wiki/The-Flow-Codebase:-Root-directory)
-  * [flow_js.ml](https://github.com/facebook/flow/wiki/The-Flow-Codebase:-flow_js.ml)
